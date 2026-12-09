@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-dL70ZcYGerJ/Lcwt894hoJy4HHwJsiyKTsgBKuIev4A='; style-src 'sha256-O7Xc5kBzqNYlGNpyjVnYTlZHNgHvzxRPAofRLisuLoM=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://images.pexels.com; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Vinicius Campany Arquitetura · Demonstração</title>
+<meta name="description" content="Demonstração do site Vinicius Campany Arquitetura.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 fill=%22%230a0a0b%22/%3E%3Ctext x=%2216%22 y=%2222%22 font-size=%2216%22 text-anchor=%22middle%22 fill=%22%23c4c4bf%22 font-family=%22Arial%22 letter-spacing=%221%22%3EVC%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0a0b;--bg2:#0f0f10;--ink:#c4c4bf;--txt:#b0b0ab;--soft:#9e9e99;--mute:#8f8f8c;--line:#262628;--acc:#b8b8b2;--btn:#cfcfca}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--txt);font:300 17px/1.7 Jost,"Helvetica Neue",Arial,sans-serif}
+a{color:var(--txt)}a:hover{color:#d6d6d1}
+img{display:block;max-width:100%}
+h1,h2,h3{margin:0;font-family:Jost,"Futura","Century Gothic",sans-serif;font-weight:200;color:var(--ink);text-transform:uppercase}
+em.s{font-family:"Cormorant Garamond",Garamond,serif;font-weight:400;font-style:italic;text-transform:none;letter-spacing:0;color:var(--acc)}
+.wrap{max-width:1360px;margin:0 auto;padding:0 32px}
+.k{font-size:13px;letter-spacing:.3em;color:var(--mute);margin:0}
+.lines{background-image:repeating-linear-gradient(118deg,rgba(255,255,255,.06) 0 1px,transparent 1px 14px)}
+button{font:inherit;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 30px;border:1px solid #4a4a4c;background:transparent;color:var(--ink);text-decoration:none;letter-spacing:.04em}
+.btn.pri{background:var(--btn);border-color:var(--btn);color:#0a0a0b;font-weight:500}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+header.hero{position:relative;min-height:min(92vh,880px);display:flex;flex-direction:column;overflow:hidden}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,5,6,.78) 0%,rgba(5,5,6,0) 24%,rgba(5,5,6,0) 50%,rgba(5,5,6,.92) 100%)}
+nav{position:relative;z-index:3}
+nav .wrap{display:flex;align-items:center;gap:32px;padding-top:26px;padding-bottom:26px}
+.logo{text-decoration:none;display:flex;flex-direction:column;gap:2px}
+.logo b{font-weight:400;font-size:20px;letter-spacing:.28em;color:var(--ink)}
+.logo span{font-size:11px;letter-spacing:.5em;color:var(--soft)}
+.links{display:flex;gap:32px;margin-left:auto;align-items:center;font-size:15px;letter-spacing:.06em}
+.links a{text-decoration:none}
+.links button{min-height:44px;padding:0 22px;border:1px solid rgba(255,255,255,.5);background:transparent;color:var(--ink);letter-spacing:.06em}
+.menubtn{display:none;margin-left:auto;width:48px;height:48px;border:1px solid rgba(255,255,255,.4);background:transparent;align-items:center;justify-content:center}
+.mobmenu{display:none;margin:0 16px;background:var(--bg2);border:1px solid #2a2a2c;flex-direction:column;font-size:18px}
+.mobmenu.open{display:flex}
+.mobmenu a,.mobmenu button{text-decoration:none;padding:16px 20px;border:0;border-bottom:1px solid #2a2a2c;background:transparent;color:var(--ink);text-align:left}
+.herotxt{position:relative;z-index:1;margin-top:auto;width:100%;padding-bottom:72px;display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap}
+.herotxt h1{font-size:clamp(38px,5.6vw,84px);line-height:1.02;letter-spacing:.04em}
+.herotxt .side{display:flex;flex-direction:column;gap:18px;max-width:380px}
+.herotxt p{margin:0;color:#b5b5b0}
+.herotxt a{text-decoration:none;font-size:14px;letter-spacing:.3em;color:var(--ink)}
+section{padding:112px 0}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:48px}
+h2{font-size:clamp(32px,3.4vw,44px);letter-spacing:.14em;line-height:1.1}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(560px,100%),1fr));gap:40px 28px}
+.card{display:flex;flex-direction:column;gap:16px;padding:0;border:0;background:transparent;color:inherit;text-align:left}
+.card .ph{aspect-ratio:16/10;overflow:hidden;background:#141416}
+.card img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .5s}
+.card:hover img{transform:scale(1.03);filter:brightness(1.08)}
+.card .cap{display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-top:1px solid var(--line);padding-top:14px;width:100%}
+.card .cap b{font-weight:300;font-size:18px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink)}
+.card .cap span{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#a3a3a0}
+.office{background-color:var(--bg2)}
+.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr));gap:72px;align-items:center}
+.slot{aspect-ratio:4/5;background:#141416;border:1px solid var(--line);display:grid;place-items:center;color:var(--mute);font-size:14px;letter-spacing:.1em}
+.stack{display:flex;flex-direction:column;gap:24px}
+.stack p{margin:0}
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));border-top:1px solid #2a2a2c}
+.svc div{padding:32px 28px 32px 0;display:flex;flex-direction:column;gap:12px;border-bottom:1px solid #2a2a2c}
+.svc i{font-family:"Cormorant Garamond",serif;font-size:40px;color:var(--acc)}
+.svc h3{font-weight:300;font-size:19px;letter-spacing:.18em}
+.svc p{margin:0;color:#a3a3a0}
+.contact{position:relative;overflow:hidden;background:var(--bg2);border-top:1px solid #1f1f21;padding:128px 0}
+.contact>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.2}
+.contact .wrap{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:28px}
+.contact h2{font-size:clamp(30px,4.2vw,58px);letter-spacing:.06em;max-width:13em}
+.row{display:flex;gap:14px;flex-wrap:wrap}
+footer{background:#050506;border-top:1px solid #1f1f21;font-size:13px;color:var(--mute)}
+footer .wrap{padding-top:28px;padding-bottom:28px;display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:wrap}
+.layer{position:fixed;inset:0;z-index:30;display:none}
+.layer.open{display:flex}
+#gal{background:#050506;flex-direction:column;overflow-y:auto}
+.gbar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 32px;border-bottom:1px solid #1f1f21;position:sticky;top:0;background:#050506}
+.ib{width:48px;height:48px;border:1px solid #3a3a3c;background:transparent;color:var(--ink);display:grid;place-items:center}
+.gbody{width:100%;max-width:1360px;margin:0 auto;padding:32px;display:flex;flex-direction:column;gap:40px}
+.gbody>img{width:100%;max-height:72vh;object-fit:cover}
+.ginfo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(360px,100%),1fr));gap:48px}
+dl{margin:0;display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #2a2a2c;align-self:start}
+dl div{padding:16px 0;border-bottom:1px solid #2a2a2c}
+dt{font-size:12px;letter-spacing:.25em;color:var(--mute)}dd{margin:6px 0 0;color:var(--ink)}
+#ct{background:rgba(0,0,0,.82);align-items:center;justify-content:center;padding:20px}
+.box{width:100%;max-width:520px;background:#111112;border:1px solid #2f2f31;border-top:4px solid var(--acc);padding:32px;display:flex;flex-direction:column;gap:18px}
+.box h3{font-weight:300;font-size:22px;letter-spacing:.16em}
+label{display:flex;flex-direction:column;gap:6px;font-size:14px}
+input,select,textarea{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border:1px solid #3a3a3c;background:#0a0a0b;color:var(--txt)}
+@media(max-width:760px){.links{display:none}.menubtn{display:inline-flex}section{padding:80px 0}.wrap{padding:0 20px}.gbar,.gbody{padding-left:20px;padding-right:20px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card img{transition:none}}
+
+.k2{letter-spacing:.06em}.r10{gap:10px}.s16{gap:16px}.k12{font-size:12px}.kc{text-align:center;letter-spacing:.1em}
+.bhead{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+/* movimento */
+@keyframes drift{from{transform:scale(1.12) translate3d(0,0,0)}to{transform:scale(1.02) translate3d(-1.5%,-1%,0)}}
+@keyframes lines{to{background-position:280px 0}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes up{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.hero>img{animation:drift 22s ease-in-out infinite alternate;will-change:transform}
+.herotxt h1{animation:up 1.2s cubic-bezier(.2,.7,.2,1) both .2s}
+.herotxt .side{animation:up 1.2s cubic-bezier(.2,.7,.2,1) both .5s}
+.herotxt a{display:inline-block;animation:floaty 3.2s ease-in-out infinite}
+.lines{animation:lines 40s linear infinite}
+.contact>img{will-change:transform}
+.js .rv{opacity:0;transform:translateY(34px);transition:opacity 1.1s cubic-bezier(.2,.7,.2,1),transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+.card{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.card:hover{transform:translateY(-6px)}
+.slot{animation:floaty 7s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.hero>img,.herotxt h1,.herotxt .side,.herotxt a,.lines,.slot{animation:none}.js .rv{opacity:1;transform:none;transition:none}.card:hover{transform:none}}
+
+.game{background:#0a0a0b;border-top:1px solid #1f1f21}
+.gsplit{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:56px;align-items:center}
+.gstats{display:flex;gap:36px}
+.gstats div{display:flex;flex-direction:column}
+.gstats b{font-weight:200;font-size:36px;color:var(--ink);line-height:1.1}
+.gstats span{font-size:12px;letter-spacing:.25em;text-transform:uppercase;color:var(--mute)}
+.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.gc{position:relative;aspect-ratio:3/4;border:0;padding:0;background:transparent;perspective:900px}
+.gc .in{position:absolute;inset:0;transition:transform .6s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d}
+.gc.up .in,.gc.ok .in{transform:rotateY(180deg)}
+.gc .fr,.gc .bk{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.gc .bk{background:#121214;border:1px solid #2a2a2c;display:grid;place-items:center;background-image:repeating-linear-gradient(118deg,rgba(255,255,255,.05) 0 1px,transparent 1px 10px)}
+.gc .bk span{font-weight:200;font-size:20px;letter-spacing:.3em;color:#8f8f8c}
+.gc .fr{transform:rotateY(180deg);overflow:hidden;border:1px solid #3a3a3c}
+.gc .fr img{width:100%;height:100%;object-fit:cover}
+.gc.ok .fr{border-color:var(--acc)}
+.gc:hover .bk{border-color:#4a4a4c}
+@media(prefers-reduced-motion:reduce){.gc .in{transition:none}}
+</style>
+</head>
+<body>
+<header class="hero" id="top">
+  <img src="https://images.pexels.com/photos/13752348/pexels-photo-13752348.jpeg?auto=compress&cs=tinysrgb&w=2000" alt="Casa contemporânea de concreto e vidro iluminada ao anoitecer (foto ilustrativa)" fetchpriority="high">
+  <div class="shade" aria-hidden="true"></div>
+  <nav aria-label="Principal">
+    <div class="wrap">
+      <a class="logo" href="#top"><b>VINICIUS CAMPANY</b><span>ARQUITETURA</span></a>
+      <div class="links"><a href="#projetos">Projetos</a><a href="#escritorio">Escritório</a><a href="#servicos">Serviços</a><button type="button" data-open>Contato</button></div>
+      <button type="button" class="menubtn" id="mb" aria-label="Abrir menu" aria-expanded="false" aria-controls="mm"><svg width="22" height="14" viewBox="0 0 22 14" aria-hidden="true"><path d="M0 1h22M0 7h22M0 13h22" stroke="#c4c4bf" stroke-width="1.5"/></svg></button>
+    </div>
+    <div class="mobmenu" id="mm"><a href="#projetos">Projetos</a><a href="#escritorio">Escritório</a><a href="#servicos">Serviços</a><button type="button" data-open>Contato →</button></div>
+  </nav>
+  <div class="wrap herotxt">
+    <h1>Estrutura, luz<br>e <em class="s">precisão.</em></h1>
+    <div class="side"><p>Arquitetura residencial, comercial e de interiores, do conceito à obra.</p><a href="#projetos">VER PROJETOS ↓</a></div>
+  </div>
+</header>
+
+<section id="projetos">
+  <div class="wrap">
+    <div class="head"><h2>Projetos</h2><p class="k">FOTOS ILUSTRATIVAS · SERÃO TROCADAS PELOS PROJETOS DO ESCRITÓRIO</p></div>
+    <div class="grid"><button type="button" class="card" data-i="0"><div class="ph"><img src="https://images.pexels.com/photos/18867516/pexels-photo-18867516.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Casa de vidro iluminada na mata com piscina (foto ilustrativa)" loading="lazy"></div><div class="cap"><b>Casa na Mata</b><span>Residencial</span></div></button><button type="button" class="card" data-i="1"><div class="ph"><img src="https://images.pexels.com/photos/12715589/pexels-photo-12715589.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Varanda integrada à piscina de borda infinita à noite (foto ilustrativa)" loading="lazy"></div><div class="cap"><b>Casa Varanda</b><span>Residencial</span></div></button><button type="button" class="card" data-i="2"><div class="ph"><img src="https://images.pexels.com/photos/12441654/pexels-photo-12441654.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Living com pergolado e iluminação embutida (foto ilustrativa)" loading="lazy"></div><div class="cap"><b>Living Pergolado</b><span>Interiores</span></div></button><button type="button" class="card" data-i="3"><div class="ph"><img src="https://images.pexels.com/photos/28054849/pexels-photo-28054849.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Casa em pedra com piscina ao entardecer (foto ilustrativa)" loading="lazy"></div><div class="cap"><b>Villa de Pedra</b><span>Residencial · Lazer</span></div></button></div>
+  </div>
+</section>
+
+<section id="escritorio" class="office lines">
+  <div class="wrap split">
+    <div class="slot">RETRATO · VINICIUS</div>
+    <div class="stack">
+      <p class="k">O ESCRITÓRIO</p>
+      <h2>Vinicius <em class="s">Campany</em></h2>
+      <p>[Resumo da trajetória: formação, anos de experiência, tipos de obra, prêmios ou publicações.]</p>
+      <p>[Como ele trabalha e o que diferencia os projetos.]</p>
+      <p class="k k2">Arquiteto e Urbanista · CAU [Nº DE REGISTRO]</p>
+    </div>
+  </div>
+</section>
+
+<section id="servicos">
+  <div class="wrap">
+    <div class="head"><h2>Serviços</h2></div>
+    <div class="svc">
+      <div><i>01</i><h3>Residencial</h3><p>Casas e apartamentos, da implantação ao detalhamento.</p></div>
+      <div><i>02</i><h3>Comercial</h3><p>Lojas, escritórios e espaços corporativos.</p></div>
+      <div><i>03</i><h3>Interiores</h3><p>Layout, marcenaria, iluminação e materiais.</p></div>
+      <div><i>04</i><h3>Obra</h3><p>Acompanhamento técnico até a entrega.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="jogo" class="game">
+  <div class="wrap gsplit">
+    <div class="stack">
+      <p class="k">UMA PAUSA</p>
+      <h2>Encontre os <em class="s">pares.</em></h2>
+      <p>Doze cartas, seis casas. Vire duas por vez e encontre todas as imagens repetidas no menor número de jogadas.</p>
+      <div class="gstats"><div><b id="mv">0</b><span>jogadas</span></div><div><b id="tm">0s</b><span>tempo</span></div><div><b id="bs">–</b><span>recorde</span></div></div>
+      <div class="row"><button type="button" class="btn pri" id="ng">Novo jogo</button></div>
+      <p class="k k2" id="gmsg" aria-live="polite"></p>
+    </div>
+    <div class="board" id="board" aria-label="Tabuleiro do jogo da memória"></div>
+  </div>
+</section>
+
+<section class="contact" id="contato">
+  <img src="https://images.pexels.com/photos/6663044/pexels-photo-6663044.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="" aria-hidden="true" loading="lazy">
+  <div class="wrap">
+    <h2>Vamos desenhar o seu <em class="s">próximo espaço?</em></h2>
+    <div class="row"><button type="button" class="btn pri" data-open>Solicitar orçamento →</button><a class="btn" href="https://wa.me/5521993219840" rel="noopener noreferrer">WhatsApp (21) 99321-9840</a></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap"><span>© 2026 Vinicius Campany Arquitetura · CAU [Nº DE REGISTRO]</span><span>Fotos ilustrativas (Pexels): Gustavo Galeano Maz, Amar Preciado, Keegan Checks, Esteban Santiago Gonzalez, Ahmet Çötür, Claire Rendall</span><span>Site por <a href="https://allteck-infra.github.io/" rel="noopener noreferrer">Allteck Group</a></span></div>
+</footer>
+
+<div class="layer" id="gal" role="dialog" aria-modal="true" aria-labelledby="gt">
+  <div class="gbar"><span class="k" id="gn"></span><div class="row r10"><button type="button" class="ib" id="gp" aria-label="Projeto anterior">←</button><button type="button" class="ib" id="gnx" aria-label="Próximo projeto">→</button><button type="button" class="ib" id="gx" aria-label="Fechar projeto"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14" stroke="#b0b0ab" stroke-width="1.6"/></svg></button></div></div>
+  <div class="gbody">
+    <img id="gimg" src="data:," alt="">
+    <div class="ginfo">
+      <div class="stack s16"><p class="k" id="gty"></p><h2 id="gt"></h2><p>[A história do projeto: o pedido do cliente, o terreno ou imóvel, a solução e os materiais.]</p></div>
+      <dl><div><dt>LOCAL</dt><dd>[Cidade]</dd></div><div><dt>ÁREA</dt><dd>[m²]</dd></div><div><dt>ANO</dt><dd>[Ano]</dd></div><div><dt>FOTOGRAFIA</dt><dd>Pexels (ilustrativa)</dd></div></dl>
+    </div>
+  </div>
+</div>
+
+<div class="layer" id="ct" role="dialog" aria-modal="true" aria-labelledby="cth">
+  <div class="box">
+    <div class="bhead"><div><p class="k k12">CONTATO</p><h3 id="cth">Fale com o Vinicius</h3></div><button type="button" class="ib" id="cx" aria-label="Fechar"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14" stroke="#b0b0ab" stroke-width="1.6"/></svg></button></div>
+    <label>Nome<input id="fn" type="text" autocomplete="name"></label>
+    <label>Tipo de projeto<select id="fk"><option>Residencial</option><option>Comercial</option><option>Interiores</option><option>Outro</option></select></label>
+    <label>Conte sobre o projeto<textarea id="fm" rows="3"></textarea></label>
+    <a class="btn pri" id="wa" href="https://wa.me/5521993219840" rel="noopener noreferrer" target="_blank">Enviar pelo WhatsApp →</a>
+    <p class="k kc">(21) 99321-9840</p>
+  </div>
+</div>
+<script>
+(()=>{const P=[{"img": "https://images.pexels.com/photos/18867516/pexels-photo-18867516.jpeg?auto=compress&cs=tinysrgb&w=2000", "t": "Casa na Mata", "ty": "Residencial", "alt": "Casa de vidro iluminada na mata com piscina (foto ilustrativa)"}, {"img": "https://images.pexels.com/photos/12715589/pexels-photo-12715589.jpeg?auto=compress&cs=tinysrgb&w=2000", "t": "Casa Varanda", "ty": "Residencial", "alt": "Varanda integrada à piscina de borda infinita à noite (foto ilustrativa)"}, {"img": "https://images.pexels.com/photos/12441654/pexels-photo-12441654.jpeg?auto=compress&cs=tinysrgb&w=2000", "t": "Living Pergolado", "ty": "Interiores", "alt": "Living com pergolado e iluminação embutida (foto ilustrativa)"}, {"img": "https://images.pexels.com/photos/28054849/pexels-photo-28054849.jpeg?auto=compress&cs=tinysrgb&w=2000", "t": "Villa de Pedra", "ty": "Residencial · Lazer", "alt": "Casa em pedra com piscina ao entardecer (foto ilustrativa)"}];const $=s=>document.querySelector(s);let cur=0;
+const gal=$('#gal'),ct=$('#ct'),mm=$('#mm');
+const show=i=>{cur=(i+P.length)%P.length;const p=P[cur];$('#gimg').src=p.img;$('#gimg').alt=p.alt;$('#gt').textContent=p.t;$('#gty').textContent=p.ty;$('#gn').textContent='0'+(cur+1)+' / 0'+P.length;gal.classList.add('open');document.body.style.overflow='hidden';$('#gx').focus()};
+const closeAll=()=>{gal.classList.remove('open');ct.classList.remove('open');document.body.style.overflow=''};
+document.querySelectorAll('.card').forEach(b=>b.addEventListener('click',()=>show(+b.dataset.i)));
+$('#gp').addEventListener('click',()=>show(cur-1));$('#gnx').addEventListener('click',()=>show(cur+1));$('#gx').addEventListener('click',closeAll);
+document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>{mm.classList.remove('open');ct.classList.add('open');document.body.style.overflow='hidden';$('#fn').focus()}));
+$('#cx').addEventListener('click',closeAll);ct.addEventListener('click',e=>{if(e.target===ct)closeAll()});
+$('#mb').addEventListener('click',()=>{const o=mm.classList.toggle('open');$('#mb').setAttribute('aria-expanded',o)});
+mm.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>mm.classList.remove('open')));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll();if(gal.classList.contains('open')){if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1)}});
+$('#wa').addEventListener('click',()=>{const n=$('#fn').value.trim(),k=$('#fk').value,m=$('#fm').value.trim();const t='Olá Vinicius! '+(n?'Sou '+n+'. ':'')+'Projeto: '+k+'. '+m;$('#wa').href='https://wa.me/5521993219840?text='+encodeURIComponent(t)});
+})();
+
+(()=>{try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;document.documentElement.classList.add('js');
+const els=[...document.querySelectorAll('section .head,.card,.split>*,.svc>div,.contact .wrap>*,footer .wrap')];
+const n=new Map();els.forEach(e=>{const p=e.parentElement,k=n.get(p)||0;n.set(p,k+1);e.classList.add('rv');e.style.transitionDelay=Math.min(k,4)*110+'ms'});
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);setTimeout(()=>{x.target.style.transitionDelay=''},1600)}}),{rootMargin:'0px 0px -40px 0px',threshold:.01});
+els.forEach(e=>io.observe(e));
+const cb=document.querySelector('.contact>img'),sec=document.querySelector('.contact');let t=0;
+addEventListener('scroll',()=>{if(t)return;t=requestAnimationFrame(()=>{t=0;const r=sec.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight){cb.style.transform='translate3d(0,'+(r.top*-.12).toFixed(1)+'px,0) scale(1.15)'}})},{passive:true});
+}catch(e){}})();
+
+(()=>{try{const IMG=[13752348,18867516,12715589,12441654,28054849,6663044].map(i=>'https://images.pexels.com/photos/'+i+'/pexels-photo-'+i+'.jpeg?auto=compress&cs=tinysrgb&w=400');
+const B=document.getElementById('board'),mv=document.getElementById('mv'),tm=document.getElementById('tm'),bs=document.getElementById('bs'),msg=document.getElementById('gmsg');
+let open=[],moves=0,found=0,t0=0,tick=0,lock=false;let best=null;try{best=+localStorage.getItem('vc-best')||null}catch(e){}
+const showBest=()=>{bs.textContent=best?best:'–'};showBest();
+const fmt=()=>{tm.textContent=t0?Math.floor((Date.now()-t0)/1000)+'s':'0s'};
+const deal=()=>{clearInterval(tick);t0=0;moves=0;found=0;open=[];lock=false;mv.textContent='0';fmt();msg.textContent='';
+const d=[...IMG.keys(),...IMG.keys()];for(let i=d.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[d[i],d[j]]=[d[j],d[i]]}
+B.innerHTML='';d.forEach((v,k)=>{const b=document.createElement('button');b.type='button';b.className='gc';b.dataset.v=v;b.setAttribute('aria-label','Carta '+(k+1));b.innerHTML='<div class="in"><div class="bk"><span>VC</span></div><div class="fr"><img alt="" loading="lazy" src="'+IMG[v]+'"></div></div>';b.addEventListener('click',()=>flip(b));B.append(b)})};
+const flip=b=>{if(lock||b.classList.contains('up')||b.classList.contains('ok'))return;if(!t0){t0=Date.now();tick=setInterval(fmt,500)}b.classList.add('up');open.push(b);
+if(open.length===2){moves++;mv.textContent=moves;const [a,c]=open;if(a.dataset.v===c.dataset.v){a.classList.add('ok');c.classList.add('ok');open=[];found++;
+if(found===IMG.length){clearInterval(tick);fmt();msg.textContent='Parabéns! Todos os pares em '+moves+' jogadas.';if(!best||moves<best){best=moves;try{localStorage.setItem('vc-best',best)}catch(e){}showBest()}}}
+else{lock=true;setTimeout(()=>{a.classList.remove('up');c.classList.remove('up');open=[];lock=false},900)}}};
+document.getElementById('ng').addEventListener('click',deal);deal();}catch(e){}})();
+</script>
+</body>
+</html>
