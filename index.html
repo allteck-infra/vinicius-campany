@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-dL70ZcYGerJ/Lcwt894hoJy4HHwJsiyKTsgBKuIev4A=' 'sha256-vbaU2afIbM3D1HBxOrRs58s2AxuOX2bXjNlzAHAMsFo='; style-src 'sha256-23S4XRT9sN02z1BXjcmbO2bMBF/V1EZv0ZWK+3bzr04=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://images.pexels.com; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-dL70ZcYGerJ/Lcwt894hoJy4HHwJsiyKTsgBKuIev4A=' 'sha256-vbaU2afIbM3D1HBxOrRs58s2AxuOX2bXjNlzAHAMsFo='; style-src 'sha256-heAgEhprxk+uvAySm4HpdVb79XtKLtOypRvl+eiWjFU=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://images.pexels.com; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
@@ -140,6 +140,13 @@ input,select,textarea{font:inherit;font-size:16px;min-height:44px;padding:8px 12
 .cglow{position:fixed;inset:0;pointer-events:none;z-index:60;background:radial-gradient(440px circle at var(--gx,-999px) var(--gy,-999px),rgba(235,225,205,.09),transparent 62%);mix-blend-mode:screen;transition:opacity .6s;opacity:0}
 html.cg-on .cglow{opacity:1}
 @media (hover:none),(prefers-reduced-motion:reduce){.cglow{display:none}}
+.faq{border-top:1px solid #2a2a2c;max-width:900px}
+.faq details{border-bottom:1px solid #2a2a2c;padding:24px 0}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:24px;font-size:18px;letter-spacing:.06em;color:var(--ink)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--acc);font-size:24px;line-height:1;transition:transform .3s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{margin:14px 0 0;max-width:720px;color:#a3a3a0}
 </style>
 </head>
 <body>
@@ -150,10 +157,10 @@ html.cg-on .cglow{opacity:1}
   <nav aria-label="Principal">
     <div class="wrap">
       <a class="logo" href="#top"><b>VINICIUS CAMPANY</b><span>ARQUITETURA</span></a>
-      <div class="links"><a href="#projetos">Projetos</a><a href="#escritorio">Escritório</a><a href="#servicos">Serviços</a><button type="button" data-open>Contato</button></div>
+      <div class="links"><a href="#projetos">Projetos</a><a href="#escritorio">Escritório</a><a href="#servicos">Serviços</a><a href="#processo">Processo</a><button type="button" data-open>Contato</button></div>
       <button type="button" class="menubtn" id="mb" aria-label="Abrir menu" aria-expanded="false" aria-controls="mm"><svg width="22" height="14" viewBox="0 0 22 14" aria-hidden="true"><path d="M0 1h22M0 7h22M0 13h22" stroke="#c4c4bf" stroke-width="1.5"/></svg></button>
     </div>
-    <div class="mobmenu" id="mm"><a href="#projetos">Projetos</a><a href="#escritorio">Escritório</a><a href="#servicos">Serviços</a><button type="button" data-open>Contato →</button></div>
+    <div class="mobmenu" id="mm"><a href="#projetos">Projetos</a><a href="#escritorio">Escritório</a><a href="#servicos">Serviços</a><a href="#processo">Processo</a><button type="button" data-open>Contato →</button></div>
   </nav>
   <div class="wrap herotxt">
     <h1>Estrutura, luz<br>e <em class="s">precisão.</em></h1>
@@ -193,6 +200,20 @@ html.cg-on .cglow{opacity:1}
   </div>
 </section>
 
+<section id="processo">
+  <div class="wrap">
+    <div class="head"><h2>Processo</h2><p class="k">DO PRIMEIRO TRAÇO À ENTREGA</p></div>
+    <div class="svc">
+      <div><i>01</i><h3>Conversa</h3><p>Entendimento de necessidades, rotina, referências, prazos e orçamento.</p></div>
+      <div><i>02</i><h3>Levantamento</h3><p>Visita técnica, medições e análise do terreno ou do imóvel existente.</p></div>
+      <div><i>03</i><h3>Estudo preliminar</h3><p>Primeiras ideias de implantação, volumes e distribuição dos espaços.</p></div>
+      <div><i>04</i><h3>Anteprojeto</h3><p>Proposta desenvolvida, com plantas, cortes, materiais e imagens.</p></div>
+      <div><i>05</i><h3>Projeto executivo</h3><p>Detalhamento completo para orçamento, aprovação e execução da obra.</p></div>
+      <div><i>06</i><h3>Acompanhamento</h3><p>Visitas à obra para garantir que a execução siga o projeto.</p></div>
+    </div>
+  </div>
+</section>
+
 <section id="jogo" class="game">
   <div class="wrap gsplit">
     <div class="stack">
@@ -204,6 +225,20 @@ html.cg-on .cglow{opacity:1}
       <p class="k k2" id="gmsg" aria-live="polite"></p>
     </div>
     <div class="board" id="board" aria-label="Tabuleiro do jogo da memória"></div>
+  </div>
+</section>
+
+<section id="perguntas">
+  <div class="wrap">
+    <div class="head"><h2>Perguntas frequentes</h2><p class="k">DÚVIDAS</p></div>
+    <div class="faq">
+      <details><summary>Como funciona o primeiro contato?</summary><p>Uma conversa para entender o que você precisa, o terreno ou imóvel, prazos e orçamento. Em seguida, você recebe uma proposta com etapas e entregas definidas.</p></details>
+      <details><summary>O que preciso ter em mãos para começar?</summary><p>Documentos do terreno ou do imóvel, plantas existentes (se houver) e referências de ambientes e estilos de que você gosta.</p></details>
+      <details><summary>Quanto tempo leva um projeto?</summary><p>Depende do porte e da complexidade. O prazo estimado de cada etapa é apresentado já na proposta.</p></details>
+      <details><summary>É possível contratar apenas o projeto de interiores?</summary><p>Sim. Interiores podem ser contratados separadamente, com layout, marcenaria, iluminação e especificação de materiais.</p></details>
+      <details><summary>O escritório acompanha a obra?</summary><p>Sim. O acompanhamento técnico pode ser contratado para que a execução siga fielmente o projeto até a entrega.</p></details>
+      <details><summary>Como é definido o valor do projeto?</summary><p>Pela área, pela complexidade e pelas etapas contratadas. Tudo é detalhado na proposta antes do início.</p></details>
+    </div>
   </div>
 </section>
 
