@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-dL70ZcYGerJ/Lcwt894hoJy4HHwJsiyKTsgBKuIev4A='; style-src 'sha256-WlSzW6hE4mUuc3HO1vTEnjF5iOuA9pvScUdLieyfmOs=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://images.pexels.com; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-dL70ZcYGerJ/Lcwt894hoJy4HHwJsiyKTsgBKuIev4A='; style-src 'sha256-cXExquA9klH7Y2qrbjXRKUwN3XJ1oZJAvlco9QtB6Xc=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://images.pexels.com; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
@@ -134,11 +134,14 @@ input,select,textarea{font:inherit;font-size:16px;min-height:44px;padding:8px 12
 @media(prefers-reduced-motion:reduce){.gc .in{transition:none}}
 .slot.portrait{margin:0;padding:0;overflow:hidden;display:block}
 .slot.portrait img{width:100%;height:100%;object-fit:cover;display:block;filter:contrast(1.04)}
+.obra{position:absolute;top:0;bottom:0;left:0;width:50%;pointer-events:none;-webkit-backdrop-filter:grayscale(.85) brightness(.8) contrast(1.05);backdrop-filter:grayscale(.85) brightness(.8) contrast(1.05);background-image:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='150'><rect y='3' width='120' height='5' fill='%23a08a6a' fill-opacity='.16'/><g stroke='%23d8d6cf' stroke-opacity='.22' fill='none'><path d='M1 0v150M0 1h120M0 75h120' stroke-width='2'/><path d='M0 150L120 0' stroke-width='1.2'/></g></svg>");background-position:left bottom;-webkit-mask-image:linear-gradient(to right,#000 88%,transparent);mask-image:linear-gradient(to right,#000 88%,transparent)}
+.slot.portrait{width:100%;max-width:380px;justify-self:center}
 </style>
 </head>
 <body>
 <header class="hero" id="top">
   <img src="https://images.pexels.com/photos/13752348/pexels-photo-13752348.jpeg?auto=compress&cs=tinysrgb&w=2000" alt="Casa contemporânea de concreto e vidro iluminada ao anoitecer (foto ilustrativa)" fetchpriority="high">
+  <div class="obra" aria-hidden="true"></div>
   <div class="shade" aria-hidden="true"></div>
   <nav aria-label="Principal">
     <div class="wrap">
